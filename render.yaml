@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: cardapio-api
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn cardapio.wsgi --log-file -"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cardapio-db
+          property: connectionString
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://seu-cardapio.vercel.app"
+
+databases:
+  - name: cardapio-db
+    databaseName: cardapio
+    user: cardapio

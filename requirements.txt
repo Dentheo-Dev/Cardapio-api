@@ -1,0 +1,11 @@
+Django==5.2.1
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
+django-filter==24.2
+# Pillow removido: campo foto usa URLField (compatível com Python 3.14)
+python-decouple==3.8
+dj-database-url==2.2.0
+gunicorn==22.0.0
+whitenoise==6.7.0
+# psycopg2-binary é instalado automaticamente pelo Render em produção (via render.yaml)
